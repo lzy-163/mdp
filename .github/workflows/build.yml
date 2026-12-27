@@ -11,7 +11,6 @@ jobs:
         compiler: [gcc-12, gcc-13, clang-17, clang-18]
     env:
       PREFIX: /usr/local/bin
-      CC: ${{ matrix.cc }}
 
     steps:
       - uses: actions/checkout@v3
@@ -24,6 +23,8 @@ jobs:
             clang-18 \
             gcc-12 \
             gcc-13
+      - name: Initialize CC
+        run: echo "CC=${{ matrix.compiler }}" >> "$GITHUB_ENV"
       - name: CC ver
         run: ${CC} -v
       - name: make
